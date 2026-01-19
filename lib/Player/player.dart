@@ -95,8 +95,10 @@ class _PlayerState extends State<Player> {
                         builder: (ctx) {
                           return Center(
                             child: Container(
-                              height: MediaQuery.of(context).size.height / 4,
-                              width: MediaQuery.of(context).size.height / 3,
+                              constraints: const BoxConstraints(
+                                maxWidth: 300,
+                                maxHeight: 250,
+                              ),
                               decoration: BoxDecoration(
                                 color: const Color.fromARGB(255, 25, 54, 66),
                                 borderRadius: BorderRadius.circular(
@@ -119,7 +121,7 @@ class _PlayerState extends State<Player> {
                                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                     children: [
                                       Container(
-                                        width: MediaQuery.of(context).size.width / 3.5,
+                                        width: 100,
                                         decoration: BoxDecoration(
                                           color: const Color.fromARGB(255, 0, 203, 192),
                                           borderRadius: BorderRadius.circular(
@@ -155,7 +157,7 @@ class _PlayerState extends State<Player> {
                                         ),
                                       ),
                                       Container(
-                                        width: MediaQuery.of(context).size.width / 3.5,
+                                        width: 100,
                                         decoration: BoxDecoration(
                                           color: const Color.fromARGB(255, 250, 182, 35),
                                           borderRadius: BorderRadius.circular(
@@ -190,7 +192,7 @@ class _PlayerState extends State<Player> {
                                     ],
                                   ),
                                   Container(
-                                    width: MediaQuery.of(context).size.width / 3.5,
+                                    width: 100,
                                     decoration: BoxDecoration(
                                       color: const Color.fromARGB(255, 163, 191, 202),
                                       borderRadius: BorderRadius.circular(
@@ -371,7 +373,7 @@ class _PlayerState extends State<Player> {
   }
 
   void checkWin(int i, int j) {
-    if (box[i][0] == box[i][1] && box[i][1] == box[i][2]) {
+    if (box[i][0] != '' && box[i][0] == box[i][1] && box[i][1] == box[i][2]) {
       if (box[i][0] == 'X') {
         gameOver = true;
         playerX++;
@@ -381,7 +383,7 @@ class _PlayerState extends State<Player> {
         playerO++;
         showResult("O Won");
       }
-    } else if (box[0][j] == box[1][j] && box[1][j] == box[2][j]) {
+    } else if (box[0][j] != '' && box[0][j] == box[1][j] && box[1][j] == box[2][j]) {
       if (box[1][j] == 'X') {
         gameOver = true;
         playerX++;
@@ -391,7 +393,7 @@ class _PlayerState extends State<Player> {
         playerO++;
         showResult("O Won");
       }
-    } else if (box[0][0] == box[1][1] && box[1][1] == box[2][2]) {
+    } else if (box[0][0] != '' && box[0][0] == box[1][1] && box[1][1] == box[2][2]) {
       if (box[1][1] == "X") {
         gameOver = true;
         playerX++;
@@ -401,7 +403,7 @@ class _PlayerState extends State<Player> {
         playerO++;
         showResult("O Won");
       }
-    } else if (box[0][2] == box[1][1] && box[1][1] == box[2][0]) {
+    } else if (box[0][2] != '' && box[0][2] == box[1][1] && box[1][1] == box[2][0]) {
       if (box[1][1] == "X") {
         gameOver = true;
         playerX++;
@@ -424,14 +426,17 @@ class _PlayerState extends State<Player> {
         milliseconds: 500,
       ),
       () {
+        if (!mounted) return;
         showDialog(
           context: context,
           barrierDismissible: false,
           builder: (ctx) {
             return Center(
               child: Container(
-                height: MediaQuery.of(context).size.height / 4,
-                width: MediaQuery.of(context).size.height / 3,
+                constraints: const BoxConstraints(
+                  maxWidth: 300,
+                  maxHeight: 250,
+                ),
                 decoration: BoxDecoration(
                   color: const Color.fromARGB(255, 25, 54, 66),
                   borderRadius: BorderRadius.circular(
@@ -454,7 +459,7 @@ class _PlayerState extends State<Player> {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         Container(
-                          width: MediaQuery.of(context).size.width / 4,
+                          width: 100,
                           decoration: BoxDecoration(
                             color: const Color.fromARGB(255, 250, 182, 35),
                             borderRadius: BorderRadius.circular(
@@ -476,7 +481,7 @@ class _PlayerState extends State<Player> {
                           ),
                         ),
                         Container(
-                          width: MediaQuery.of(context).size.width / 4,
+                          width: 100,
                           decoration: BoxDecoration(
                             color: const Color.fromARGB(255, 250, 182, 35),
                             borderRadius: BorderRadius.circular(
