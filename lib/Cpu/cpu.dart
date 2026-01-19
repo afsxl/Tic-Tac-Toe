@@ -97,8 +97,10 @@ class _CpuState extends State<Cpu> {
                         builder: (ctx) {
                           return Center(
                             child: Container(
-                              height: MediaQuery.of(context).size.height / 4,
-                              width: MediaQuery.of(context).size.height / 3,
+                              constraints: const BoxConstraints(
+                                maxWidth: 300,
+                                maxHeight: 250,
+                              ),
                               decoration: BoxDecoration(
                                 color: const Color.fromARGB(255, 25, 54, 66),
                                 borderRadius: BorderRadius.circular(
@@ -121,7 +123,7 @@ class _CpuState extends State<Cpu> {
                                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                     children: [
                                       Container(
-                                        width: MediaQuery.of(context).size.width / 3.5,
+                                        width: 100,
                                         decoration: BoxDecoration(
                                           color: const Color.fromARGB(255, 0, 203, 192),
                                           borderRadius: BorderRadius.circular(
@@ -158,7 +160,7 @@ class _CpuState extends State<Cpu> {
                                         ),
                                       ),
                                       Container(
-                                        width: MediaQuery.of(context).size.width / 3.5,
+                                        width: 100,
                                         decoration: BoxDecoration(
                                           color: const Color.fromARGB(255, 250, 182, 35),
                                           borderRadius: BorderRadius.circular(
@@ -196,7 +198,7 @@ class _CpuState extends State<Cpu> {
                                     ],
                                   ),
                                   Container(
-                                    width: MediaQuery.of(context).size.width / 3.5,
+                                    width: 100,
                                     decoration: BoxDecoration(
                                       color: const Color.fromARGB(255, 163, 191, 202),
                                       borderRadius: BorderRadius.circular(
@@ -398,220 +400,20 @@ class _CpuState extends State<Cpu> {
                   }
                 }
               } else {
-                for (int i = 0; i < 3 && !turn; i++) {
-                  if (box[i][0] == "O" && box[i][1] == "O" && box[i][2] == "") {
-                    box[i][2] = "O";
-                    count++;
-                    checkWin(i, 2);
-                    turn = !turn;
-                  } else if (box[i][0] == "O" && box[i][2] == "O" && box[i][1] == "") {
-                    box[i][1] = "O";
-                    count++;
-                    checkWin(i, 1);
-                    turn = !turn;
-                  } else if (box[i][1] == "O" && box[i][2] == "O" && box[i][0] == "") {
-                    box[i][0] = "O";
-                    count++;
-                    checkWin(i, 0);
-                    turn = !turn;
-                  }
-                }
-                for (int i = 0; i < 3 && !turn; i++) {
-                  if (box[0][i] == "O" && box[1][i] == "O" && box[2][i] == "") {
-                    box[2][i] = "O";
-                    count++;
-                    checkWin(2, i);
-                    turn = !turn;
-                  } else if (box[0][i] == "O" && box[2][i] == "O" && box[1][i] == "") {
-                    box[1][i] = "O";
-                    count++;
-                    checkWin(1, i);
-                    turn = !turn;
-                  } else if (box[1][i] == "O" && box[2][i] == "O" && box[0][i] == "") {
-                    box[0][i] = "O";
-                    count++;
-                    checkWin(0, i);
-                    turn = !turn;
-                  }
-                }
+                // 1. Try to win
+                if (!turn) makeMove("O");
+                // 2. Block player
+                if (!turn) makeMove("X");
+                // 3. Pick random
                 if (!turn) {
-                  if (box[0][0] == "O" && box[1][1] == "O" && box[2][2] == "") {
-                    box[2][2] = "O";
-                    count++;
-                    checkWin(2, 2);
-                    turn = !turn;
-                  } else if (box[0][0] == "O" && box[2][2] == "O" && box[1][1] == "") {
-                    box[1][1] = "O";
-                    count++;
-                    checkWin(1, 1);
-                    turn = !turn;
-                  } else if (box[1][1] == "O" && box[2][2] == "O" && box[0][0] == "") {
-                    box[0][0] = "O";
-                    count++;
-                    checkWin(0, 0);
-                    turn = !turn;
-                  } else if (box[0][2] == "O" && box[1][1] == "O" && box[2][0] == "") {
-                    box[2][0] = "O";
-                    count++;
-                    checkWin(2, 0);
-                    turn = !turn;
-                  } else if (box[0][2] == "O" && box[2][0] == "O" && box[1][1] == "") {
-                    box[1][1] = "O";
-                    count++;
-                    checkWin(1, 1);
-                    turn = !turn;
-                  } else if (box[1][1] == "O" && box[2][0] == "O" && box[0][2] == "") {
-                    box[0][2] = "O";
-                    count++;
-                    checkWin(0, 2);
-                    turn = !turn;
-                  }
-                }
-                for (int i = 0; i < 3 && !turn; i++) {
-                  if (box[i][0] == "X" && box[i][1] == "X" && box[i][2] == "") {
-                    box[i][2] = "O";
-                    count++;
-                    checkWin(i, 2);
-                    turn = !turn;
-                  } else if (box[i][0] == "X" && box[i][2] == "X" && box[i][1] == "") {
-                    box[i][1] = "O";
-                    count++;
-                    checkWin(i, 1);
-                    turn = !turn;
-                  } else if (box[i][1] == "X" && box[i][2] == "X" && box[i][0] == "") {
-                    box[i][0] = "O";
-                    count++;
-                    checkWin(i, 0);
-                    turn = !turn;
-                  }
-                }
-                for (int i = 0; i < 3 && !turn; i++) {
-                  if (box[0][i] == "X" && box[1][i] == "X" && box[2][i] == "") {
-                    box[2][i] = "O";
-                    count++;
-                    checkWin(2, i);
-                    turn = !turn;
-                  } else if (box[0][i] == "X" && box[2][i] == "X" && box[1][i] == "") {
-                    box[1][i] = "O";
-                    count++;
-                    checkWin(1, i);
-                    turn = !turn;
-                  } else if (box[1][i] == "X" && box[2][i] == "X" && box[0][i] == "") {
-                    box[0][i] = "O";
-                    count++;
-                    checkWin(0, i);
-                    turn = !turn;
-                  }
-                }
-                if (!turn) {
-                  if (box[0][0] == "X" && box[1][1] == "X" && box[2][2] == "") {
-                    box[2][2] = "O";
-                    count++;
-                    checkWin(2, 2);
-                    turn = !turn;
-                  } else if (box[0][0] == "X" && box[2][2] == "X" && box[1][1] == "") {
-                    box[1][1] = "O";
-                    count++;
-                    checkWin(1, 1);
-                    turn = !turn;
-                  } else if (box[1][1] == "X" && box[2][2] == "X" && box[0][0] == "") {
-                    box[0][0] = "O";
-                    count++;
-                    checkWin(0, 0);
-                    turn = !turn;
-                  } else if (box[0][2] == "X" && box[1][1] == "X" && box[2][0] == "") {
-                    box[2][0] = "O";
-                    count++;
-                    checkWin(2, 0);
-                    turn = !turn;
-                  } else if (box[0][2] == "X" && box[2][0] == "X" && box[1][1] == "") {
-                    box[1][1] = "O";
-                    count++;
-                    checkWin(1, 1);
-                    turn = !turn;
-                  } else if (box[1][1] == "X" && box[2][0] == "X" && box[0][2] == "") {
-                    box[0][2] = "O";
-                    count++;
-                    checkWin(0, 2);
-                    turn = !turn;
-                  }
-                }
-                for (int i = 0; i < 3 && !turn; i++) {
-                  if (box[i][0] == "" && box[i][1] == "" && box[i][2] == "O") {
-                    box[i][0] = "O";
-                    count++;
-                    checkWin(i, 0);
-                    turn = !turn;
-                  } else if (box[i][0] == "" && box[i][2] == "" && box[i][1] == "O") {
-                    box[i][2] = "O";
-                    count++;
-                    checkWin(i, 2);
-                    turn = !turn;
-                  } else if (box[i][1] == "" && box[i][2] == "" && box[i][0] == "O") {
-                    box[i][1] = "O";
-                    count++;
-                    checkWin(i, 1);
-                    turn = !turn;
-                  }
-                }
-                for (int i = 0; i < 3 && !turn; i++) {
-                  if (box[0][i] == "" && box[1][i] == "" && box[2][i] == "O") {
-                    box[0][i] = "O";
-                    count++;
-                    checkWin(0, i);
-                    turn = !turn;
-                  } else if (box[0][i] == "" && box[2][i] == "" && box[1][i] == "O") {
-                    box[2][i] = "O";
-                    count++;
-                    checkWin(2, i);
-                    turn = !turn;
-                  } else if (box[1][i] == "" && box[2][i] == "" && box[0][i] == "O") {
-                    box[1][i] = "O";
-                    count++;
-                    checkWin(1, i);
-                    turn = !turn;
-                  }
-                }
-                if (!turn) {
-                  if (box[0][0] == "" && box[1][1] == "" && box[2][2] == "O") {
-                    box[0][0] = "O";
-                    count++;
-                    checkWin(0, 0);
-                    turn = !turn;
-                  } else if (box[0][0] == "" && box[2][2] == "" && box[1][1] == "O") {
-                    box[2][2] = "O";
-                    count++;
-                    checkWin(2, 2);
-                    turn = !turn;
-                  } else if (box[1][1] == "" && box[2][2] == "" && box[0][0] == "O") {
-                    box[1][1] = "O";
-                    count++;
-                    checkWin(1, 1);
-                    turn = !turn;
-                  } else if (box[0][2] == "" && box[1][1] == "" && box[2][0] == "O") {
-                    box[0][2] = "O";
-                    count++;
-                    checkWin(0, 2);
-                    turn = !turn;
-                  } else if (box[0][2] == "" && box[2][0] == "" && box[1][1] == "O") {
-                    box[2][0] = "O";
-                    count++;
-                    checkWin(2, 0);
-                    turn = !turn;
-                  } else if (box[1][1] == "" && box[2][0] == "" && box[0][2] == "O") {
-                    box[1][1] = "O";
-                    count++;
-                    checkWin(1, 1);
-                    turn = !turn;
-                  }
-                }
-                for (int i = 0; i < 3 && !turn; i++) {
-                  for (int j = 0; j < 3 && !turn; j++) {
-                    if (box[i][j] == "") {
-                      box[i][j] = "O";
-                      turn = !turn;
-                      count++;
-                      checkWin(i, j);
+                   for (int i = 0; i < 3 && !turn; i++) {
+                    for (int j = 0; j < 3 && !turn; j++) {
+                      if (box[i][j] == "") {
+                        box[i][j] = "O";
+                        turn = !turn;
+                        count++;
+                        checkWin(i, j);
+                      }
                     }
                   }
                 }
@@ -623,9 +425,81 @@ class _CpuState extends State<Cpu> {
     );
   }
 
+  void makeMove(String sign) {
+    for (int i = 0; i < 3 && !turn; i++) {
+      if (box[i][0] == sign && box[i][1] == sign && box[i][2] == "") {
+        box[i][2] = "O";
+        count++;
+        checkWin(i, 2);
+        turn = !turn;
+      } else if (box[i][0] == sign && box[i][2] == sign && box[i][1] == "") {
+        box[i][1] = "O";
+        count++;
+        checkWin(i, 1);
+        turn = !turn;
+      } else if (box[i][1] == sign && box[i][2] == sign && box[i][0] == "") {
+        box[i][0] = "O";
+        count++;
+        checkWin(i, 0);
+        turn = !turn;
+      }
+    }
+    for (int i = 0; i < 3 && !turn; i++) {
+      if (box[0][i] == sign && box[1][i] == sign && box[2][i] == "") {
+        box[2][i] = "O";
+        count++;
+        checkWin(2, i);
+        turn = !turn;
+      } else if (box[0][i] == sign && box[2][i] == sign && box[1][i] == "") {
+        box[1][i] = "O";
+        count++;
+        checkWin(1, i);
+        turn = !turn;
+      } else if (box[1][i] == sign && box[2][i] == sign && box[0][i] == "") {
+        box[0][i] = "O";
+        count++;
+        checkWin(0, i);
+        turn = !turn;
+      }
+    }
+    if (!turn) {
+      if (box[0][0] == sign && box[1][1] == sign && box[2][2] == "") {
+        box[2][2] = "O";
+        count++;
+        checkWin(2, 2);
+        turn = !turn;
+      } else if (box[0][0] == sign && box[2][2] == sign && box[1][1] == "") {
+        box[1][1] = "O";
+        count++;
+        checkWin(1, 1);
+        turn = !turn;
+      } else if (box[1][1] == sign && box[2][2] == sign && box[0][0] == "") {
+        box[0][0] = "O";
+        count++;
+        checkWin(0, 0);
+        turn = !turn;
+      } else if (box[0][2] == sign && box[1][1] == sign && box[2][0] == "") {
+        box[2][0] = "O";
+        count++;
+        checkWin(2, 0);
+        turn = !turn;
+      } else if (box[0][2] == sign && box[2][0] == sign && box[1][1] == "") {
+        box[1][1] = "O";
+        count++;
+        checkWin(1, 1);
+        turn = !turn;
+      } else if (box[1][1] == sign && box[2][0] == sign && box[0][2] == "") {
+        box[0][2] = "O";
+        count++;
+        checkWin(0, 2);
+        turn = !turn;
+      }
+    }
+  }
+
   void checkWin(int i, int j) {
     if (count >= 5) {
-      if (box[i][0] == box[i][1] && box[i][1] == box[i][2]) {
+      if (box[i][0] != '' && box[i][0] == box[i][1] && box[i][1] == box[i][2]) {
         if (box[i][0] == 'X') {
           gameOver = true;
           player++;
@@ -635,7 +509,7 @@ class _CpuState extends State<Cpu> {
           cpu++;
           showResult("O Won");
         }
-      } else if (box[0][j] == box[1][j] && box[1][j] == box[2][j]) {
+      } else if (box[0][j] != '' && box[0][j] == box[1][j] && box[1][j] == box[2][j]) {
         if (box[1][j] == 'X') {
           gameOver = true;
           player++;
@@ -645,7 +519,7 @@ class _CpuState extends State<Cpu> {
           cpu++;
           showResult("O Won");
         }
-      } else if (box[0][0] == box[1][1] && box[1][1] == box[2][2]) {
+      } else if (box[0][0] != '' && box[0][0] == box[1][1] && box[1][1] == box[2][2]) {
         if (box[1][1] == "X") {
           gameOver = true;
           player++;
@@ -655,7 +529,7 @@ class _CpuState extends State<Cpu> {
           cpu++;
           showResult("O Won");
         }
-      } else if (box[0][2] == box[1][1] && box[1][1] == box[2][0]) {
+      } else if (box[0][2] != '' && box[0][2] == box[1][1] && box[1][1] == box[2][0]) {
         if (box[1][1] == "X") {
           gameOver = true;
           player++;
@@ -679,14 +553,17 @@ class _CpuState extends State<Cpu> {
         seconds: 1,
       ),
       () {
+        if (!mounted) return;
         showDialog(
           context: context,
           barrierDismissible: false,
           builder: (ctx) {
             return Center(
               child: Container(
-                height: MediaQuery.of(context).size.height / 4,
-                width: MediaQuery.of(context).size.height / 3,
+                constraints: const BoxConstraints(
+                  maxWidth: 300,
+                  maxHeight: 250,
+                ),
                 decoration: BoxDecoration(
                   color: const Color.fromARGB(255, 25, 54, 66),
                   borderRadius: BorderRadius.circular(
@@ -709,7 +586,7 @@ class _CpuState extends State<Cpu> {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         Container(
-                          width: MediaQuery.of(context).size.width / 4,
+                          width: 100,
                           decoration: BoxDecoration(
                             color: const Color.fromARGB(255, 250, 182, 35),
                             borderRadius: BorderRadius.circular(
@@ -731,7 +608,7 @@ class _CpuState extends State<Cpu> {
                           ),
                         ),
                         Container(
-                          width: MediaQuery.of(context).size.width / 4,
+                          width: 100,
                           decoration: BoxDecoration(
                             color: const Color.fromARGB(255, 250, 182, 35),
                             borderRadius: BorderRadius.circular(
